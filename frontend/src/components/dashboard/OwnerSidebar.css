@@ -1,0 +1,101 @@
+.owner-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 73px);
+  padding: 28px 16px;
+  border-right: 1px solid var(--line-200);
+}
+
+.owner-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.owner-sidebar-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.owner-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-500);
+  text-align: left;
+  position: relative;
+}
+
+.owner-sidebar button:hover {
+  background: var(--sand-50);
+  color: var(--ink-900);
+}
+
+.owner-sidebar button.is-active {
+  background: var(--green-700);
+  color: var(--white);
+}
+
+.owner-sidebar-badge {
+  margin-left: auto;
+  background: #b3261e;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.owner-sidebar button.is-active .owner-sidebar-badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.owner-sidebar-logout {
+  color: #b3261e;
+}
+
+.owner-sidebar-logout:hover {
+  background: #fdeceb;
+  color: #b3261e;
+}
+
+@media (max-width: 900px) {
+  .owner-sidebar {
+    width: 100%;
+    min-height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid var(--line-200);
+    padding: 16px;
+  }
+  .owner-sidebar-section {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .owner-sidebar-heading {
+    display: none;
+  }
+  .owner-sidebar-account {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,45 @@
+.plm-nopin {
+  height: 160px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--line-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 13.5px;
+  color: var(--ink-500);
+}
+
+.plm-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-700);
+}
+
+.plm-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 14px;
+}
+
+.plm-external {
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+.plm-external a {
+  color: var(--green-600);
+  font-weight: 600;
+}
+
+.plm-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--status-pending-text);
+}

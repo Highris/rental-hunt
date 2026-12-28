@@ -1,0 +1,223 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  tenant
+  owner
+  admin
+}
+
+enum PropertyStatus {
+  pending
+  verified
+  rejected
+  rented
+}
+
+enum BookingStatus {
+  pending
+  approved
+  rejected
+  completed
+}
+
+enum PaymentType {
+  rent
+  deposit
+  payout
+}
+
+enum PaymentStatus {
+  pending
+  completed
+  failed
+}
+
+enum UnitStatus {
+  vacant
+  reserved
+  occupied
+}
+
+model User {
+  id           String   @id @default(uuid())
+  fullName     String
+  email        String?  @unique
+  phone        String?  @unique
+  tokenVersion Int      @default(0)
+  role         UserRole @default(tenant)
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+
+  properties       Property[]
+  favorites        Favorite[]
+  bookings         Booking[]
+  sentMessages     Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  payments         Payment[]
+
+  @@map("users")
+}
+
+model OtpCode {
+  id         String    @id @default(uuid())
+  attempts   Int       @default(0)
+  lockedAt   DateTime?
+  identifier String
+  method     String
+  role       UserRole
+  code       String
+  consumed   Boolean   @default(false)
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+
+  @@index([identifier])
+  @@map("otp_codes")
+}
+
+model Property {
+  id              String         @id
+  ownerId         String
+  owner           User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title           String
+  propertyType    String         @default("Apartment")
+  price           Int
+  deposit         Int            @default(0)
+  location        String
+  neighborhood    String
+  beds            Int            @default(1)
+  baths           Int            @default(1)
+  sqft            Int            @default(0)
+  furnishing      String         @default("Unfurnished")
+  description     String         @default("")
+  amenities       String[]       @default([])
+  tags            String[]       @default([])
+  images          String[]       @default([])
+  status          PropertyStatus @default(pending)
+  verifiedDate    DateTime?
+  rejectionReason String?
+  reviewedAt      DateTime?
+  reviewedById    String?
+  latitude        Float?
+  longitude       Float?
+  totalUnits      Int            @default(0)
+  availableUnits  Int            @default(0)
+  maxPrice        Int?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  units     Unit[]
+  favorites Favorite[]
+  bookings  Booking[]
+  messages  Message[]
+  payments  Payment[]
+
+  @@index([ownerId])
+  @@index([neighborhood])
+  @@index([status])
+  @@map("properties")
+}
+
+model Unit {
+  id         String     @id @default(uuid())
+  propertyId String
+  property   Property   @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  label      String
+  name       String
+  beds       Int        @default(1)
+  baths      Int        @default(1)
+  sqft       Int        @default(0)
+  furnishing String     @default("Unfurnished")
+  price      Int
+  deposit    Int        @default(0)
+  status     UnitStatus @default(vacant)
+  note       String?
+  position   Int        @default(0)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  bookings Booking[]
+
+  @@unique([propertyId, label])
+  @@index([propertyId])
+  @@map("units")
+}
+
+model Favorite {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, propertyId])
+  @@map("favorites")
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  propertyId      String
+  property        Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  unitId          String?
+  unit            Unit?         @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  tenantId        String
+  tenant          User          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  status          BookingStatus @default(pending)
+  viewingDate     DateTime?
+  awaitingPayment Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  payments Payment[]
+
+  @@index([tenantId])
+  @@index([propertyId])
+  @@map("bookings")
+}
+
+model Message {
+  id          String    @id @default(uuid())
+  propertyId  String?
+  property    Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  senderId    String
+  sender      User      @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User      @relation("ReceivedMessages", fields: [recipientId], references: [id], onDelete: Cascade)
+  body        String
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([senderId, recipientId])
+  @@index([propertyId])
+  @@map("messages")
+}
+
+model Payment {
+  id           String        @id @default(uuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  propertyId   String?
+  property     Property?     @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  bookingId    String?
+  booking      Booking?      @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  type         PaymentType
+  amount       Int
+  status       PaymentStatus @default(pending)
+  mpesaReceipt String?
+  phone        String?
+  createdAt    DateTime      @default(now())
+
+  @@index([userId])
+  @@map("payments")
+}

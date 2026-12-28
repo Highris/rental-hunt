@@ -1,0 +1,55 @@
+/* Keeps Leaflet's own layers from floating above our sticky header. */
+.rental-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line-200);
+  background: var(--sand-100);
+}
+
+.rh-pin {
+  background: none;
+  border: none;
+}
+
+.rh-pin-home {
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--green-700);
+  border: 3px solid var(--white);
+  box-shadow: 0 6px 14px rgba(10, 18, 32, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rh-pin-home svg {
+  transform: rotate(45deg);
+}
+
+.rh-pin-user {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2b63c9;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 0 rgba(43, 99, 201, 0.5);
+  animation: rh-pulse 1.8s ease-out infinite;
+}
+
+.rh-arrow {
+  width: 34px;
+  height: 34px;
+  transform-origin: 50% 50%;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 5px rgba(10, 18, 32, 0.45));
+}
+
+@keyframes rh-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(43, 99, 201, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(43, 99, 201, 0); }
+}

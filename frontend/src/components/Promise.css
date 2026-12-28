@@ -1,0 +1,86 @@
+.promise {
+  padding: 88px 0 96px;
+  background: var(--white);
+}
+
+.promise-head {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 52px;
+}
+
+.promise-head h2 {
+  font-size: clamp(26px, 3vw, 32px);
+  color: var(--ink-900);
+}
+
+.promise-head p {
+  margin-top: 14px;
+  font-size: 15.5px;
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.promise-card {
+  border: 1px solid var(--line-200);
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.promise-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.promise-card h3 {
+  font-size: 16.5px;
+  margin-top: 16px;
+  color: var(--ink-900);
+}
+
+.promise-card p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.promise-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promise-icon-green {
+  background: #e3f5e9;
+  color: var(--green-600);
+}
+.promise-icon-amber {
+  background: #fdf1de;
+  color: #b8720f;
+}
+.promise-icon-blue {
+  background: #e5eefc;
+  color: #2b63c9;
+}
+.promise-icon-green-dark {
+  background: #dcf0e6;
+  color: var(--green-700);
+}
+
+@media (max-width: 900px) {
+  .promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .promise-grid {
+    grid-template-columns: 1fr;
+  }
+}

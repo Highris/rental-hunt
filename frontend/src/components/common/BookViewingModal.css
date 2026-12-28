@@ -1,0 +1,56 @@
+.book-viewing {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-viewing-property {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--green-700);
+}
+
+.book-viewing-field span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+}
+
+.book-viewing-field input {
+  width: 100%;
+  border: 1px solid var(--line-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink-900);
+  outline: none;
+}
+
+.book-viewing-field input:focus {
+  border-color: var(--green-600);
+}
+
+.book-viewing-note {
+  font-size: 13px;
+  color: var(--ink-500);
+  background: var(--sand-50);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+.book-viewing-error {
+  background: #fdeceb;
+  color: #b3261e;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.book-viewing-submit {
+  width: 100%;
+  padding: 13px;
+}

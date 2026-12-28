@@ -1,0 +1,115 @@
+.how {
+  padding: 96px 0;
+  background: var(--navy-950);
+  color: var(--white);
+}
+
+.how-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.how-copy h2 {
+  color: var(--white);
+  font-size: clamp(26px, 3vw, 32px);
+  margin-bottom: 36px;
+}
+
+.how-steps {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.how-steps li {
+  display: flex;
+  gap: 18px;
+}
+
+.how-step-num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(47, 224, 196, 0.16);
+  color: var(--teal-400);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-steps h3 {
+  color: var(--white);
+  font-size: 17px;
+}
+
+.how-steps p {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14.5px;
+  margin-top: 6px;
+}
+
+.how-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.how-visual-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 28px 24px;
+}
+
+.how-visual-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-400), var(--green-600));
+}
+
+.how-visual-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.how-visual-lines span {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--sand-100);
+  width: 100%;
+}
+
+.how-visual-chatline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .how-inner {
+    grid-template-columns: 1fr;
+  }
+  .how-visual {
+    order: -1;
+  }
+}

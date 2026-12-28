@@ -1,0 +1,103 @@
+.chatbox {
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+}
+
+.chatbox-thread {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.chatbox-empty {
+  margin: auto;
+  color: var(--ink-500);
+  font-size: 13.5px;
+}
+
+.chatbox-bubble {
+  max-width: 78%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.chatbox-bubble p {
+  margin: 0;
+  color: inherit;
+}
+
+.chatbox-bubble span {
+  display: block;
+  font-size: 10.5px;
+  opacity: 0.65;
+  margin-top: 4px;
+}
+
+.chatbox-bubble-them {
+  align-self: flex-start;
+  background: var(--sand-100);
+  color: var(--ink-900);
+  border-bottom-left-radius: 4px;
+}
+
+.chatbox-bubble-me {
+  align-self: flex-end;
+  background: var(--green-600);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+}
+
+.chatbox-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-200);
+}
+
+.chatbox-input-row input {
+  flex: 1;
+  border: 1px solid var(--line-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+}
+
+.chatbox-input-row input:focus {
+  border-color: var(--green-600);
+}
+
+.chatbox-send {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.chatbox-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+  color: var(--ink-300);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chatbox-divider::before,
+.chatbox-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-200);
+}

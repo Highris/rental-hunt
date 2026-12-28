@@ -1,0 +1,125 @@
+.live-preview {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-200);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.live-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-100);
+  padding: 12px 16px;
+}
+
+.live-preview-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green-700);
+  text-transform: uppercase;
+}
+
+.live-preview-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.live-preview-status-pending {
+  background: var(--status-pending-bg);
+  color: var(--status-pending-text);
+}
+.live-preview-status-live {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+.live-preview-status-draft {
+  background: var(--sand-100);
+  color: var(--ink-500);
+}
+
+.live-preview-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--sand-100);
+}
+
+.live-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-preview-media-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-300);
+}
+
+.live-preview-fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-preview-body {
+  padding: 16px;
+}
+
+.live-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.live-preview-top h3 {
+  font-size: 15px;
+  color: var(--ink-900);
+  line-height: 1.3;
+}
+
+.live-preview-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--green-700);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.live-preview-area {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.live-preview-specs {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-500);
+}
+
+.live-preview-skeleton {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sand-100);
+  margin-top: 14px;
+  width: 60%;
+}

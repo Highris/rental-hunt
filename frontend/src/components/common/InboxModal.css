@@ -1,0 +1,127 @@
+.inbox-thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.inbox-thread-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.inbox-thread-row:hover {
+  background: var(--sand-50);
+}
+
+.inbox-thread-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-weight: 700;
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.inbox-thread-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inbox-thread-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.inbox-thread-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inbox-thread-top strong {
+  font-size: 14px;
+  color: var(--ink-900);
+}
+
+.inbox-thread-top span {
+  font-size: 11.5px;
+  color: var(--ink-300);
+  white-space: nowrap;
+}
+
+.inbox-thread-property {
+  font-size: 12px;
+  color: var(--green-600);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.inbox-thread-preview {
+  font-size: 13px;
+  color: var(--ink-500);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inbox-thread-badge {
+  background: var(--green-600);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.inbox-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-bottom: 10px;
+}
+
+.inbox-back:hover {
+  color: var(--ink-900);
+}
+
+.inbox-thread-view-property {
+  font-size: 12.5px;
+  color: var(--green-600);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.inbox-error {
+  color: #b3261e;
+  text-align: center;
+  padding: 24px;
+}
